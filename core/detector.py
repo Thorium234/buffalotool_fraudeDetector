@@ -1,21 +1,20 @@
-from collections import Counter
-from core.rules import RULES
+from __future__ import annotations
+
+import logging
+from typing import Iterable
+
+from core.models import Alert, ParsedLog, Rule
+from core.rule_engine import RuleEngine
+
+logger = logging.getLogger("buffalo.detector")
+
 
 class Detector:
-    def __init__(self, logs):
-        self.logs = logs
+    """Coordinate log evaluation against configured rules."""
 
-    def detect_bruteforce(self):
-        counter = Counter()
+    def __init__(self, rules: Iterable[Rule]):
+        self.engine = RuleEngine(rules)
 
-        for line in self.logs:
-            if RULES["brute_force"]["indicator"] in line:
-                ip = line.split()[-1]
-                counter[ip] += 1
-
-        alerts = []
-        for ip, count in counter.items():
-            if count >= RULES["brute_force"]["threshold"]:
-                alerts.append((ip, count))
-
-        return alerts
+    def detect(self, logs: Iterable[ParsedLog]) -> list[Alert]:
+        logger.debug("Evaluating logs against rules")
+        return self.engine.evaluate(logs)

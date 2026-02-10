@@ -1,0 +1,17 @@
+{
+  "rules": [
+    {
+      "name": "brute_force_basic",
+      "indicator": "FAILED_LOGIN",
+      "threshold": 5,
+      "severity": "high"
+    },
+    {
+      "name": "brute_force_windowed",
+      "indicator": "FAILED_LOGIN",
+      "threshold": 3,
+      "window_seconds": 300,
+      "severity": "critical"
+    }
+  ]
+}
