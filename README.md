@@ -1,14 +1,18 @@
 # 🦬 BuffaloTool
 
-A Python-based Blue Team cybersecurity tool focused on:
-- Fraud detection
-- Suspicious behavior analysis
-- Defensive monitoring
+BuffaloTool is a Python Blue Team cybersecurity tool that ingests authentication logs,
+detects brute-force and other suspicious behavior using configurable rules (including
+time-window thresholds), and outputs JSON alerts suitable for SIEM integration.
 
 ## Status
 Early development – foundation phase
 
 ## Setup
+```bash
+git clone https://github.com/Thorium234/buffalotool_fraudeDetector.git
+cd buffalotool_fraudeDetector
+```
+
 ```bash
 python3 -m venv venv
 source venv/bin/activate
